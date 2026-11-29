@@ -85,9 +85,7 @@ footer {
 
 <div class="container">
 
-<div class="product">
-<h2>Item 1</h2>
-<p class="price">₱199</p>
+
 
 
 
@@ -102,33 +100,7 @@ footer {
 </body>
 </html> 
 
-<div class="product">
-  <img src="pure.jpg" alt="PURE" class="product-img">
-  <h3>PURE</h3>
-  <p id="pure-price" class="price">₱300</p>
 
-  <label for="pure-size">Choose Size:</label>
-  <select id="pure-size" onchange="updatePurePrice()">
-    <option value="0.3" data-price="300">0.3 — ₱300</option>
-    <option value="0.5" data-price="450">0.5 — ₱450</option>
-    <option value="1ML" data-price="900">1ML — ₱900</option>
-  </select>
-
-  <a id="pure-order-btn" href="https://m.me/YOUR_USERNAME" target="_blank" class="order-btn">Order PURE</a>
-</div>
-
-<script>
-function updatePurePrice() {
-  const select = document.getElementById("pure-size");
-  const selectedOption = select.options[select.selectedIndex];
-  const price = selectedOption.getAttribute("data-price");
-  const size = selectedOption.value;
-
-  document.getElementById("pure-price").textContent = "₱" + price;
-  document.getElementById("pure-order-btn").href =
-    "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order PURE (" + size + ") - ₱" + price);
-}
-</script>
 
 <div class="product">
   <img src="pure.jpg" alt="PURE" class="product-img">
