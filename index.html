@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,24 +9,33 @@
       margin: 0;
       font-family: Arial, sans-serif;
       background-color: #000000;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('namoka.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: #ffffff;
     }
 
     header {
       text-align: center;
-      padding: 28px 15px;
-      background: #0d0d0d;
-      border-bottom: 1px solid #222222;
+      padding: 25px 15px 15px;
+      background: rgba(0, 0, 0, 0.75);
+      border-bottom: 1px solid #262626;
     }
 
-    header h1 {
-      margin: 0;
-      color: #a855f7;
+    .logo-img {
+      width: 240px;
+      max-width: 80%;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 10px;
     }
 
     header p {
-      margin: 6px 0 0;
+      margin: 0;
       color: #cccccc;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
     }
 
     .container {
@@ -37,30 +45,23 @@
     }
 
     .product {
-      background: #111111;
-      border: 1px solid #262626;
+      background: rgba(15, 15, 20, 0.88);
+      border: 1px solid #333333;
       border-radius: 15px;
       padding: 20px;
       margin-bottom: 20px;
-    }
-
-    .product-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 12px;
+      backdrop-filter: blur(6px);
     }
 
     .product h3 {
       margin: 0 0 6px;
       color: #a855f7;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
     }
 
     .price {
       color: #22c55e;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: bold;
       margin: 6px 0 14px;
     }
@@ -75,7 +76,7 @@
       width: 100%;
       padding: 10px;
       border-radius: 8px;
-      border: 1px solid #333333;
+      border: 1px solid #444444;
       background: #1a1a1a;
       color: #ffffff;
       font-size: 1rem;
@@ -84,7 +85,7 @@
     .order-btn {
       display: inline-block;
       margin-top: 14px;
-      padding: 10px 18px;
+      padding: 11px 18px;
       background: #a855f7;
       color: #ffffff;
       text-decoration: none;
@@ -96,22 +97,21 @@
       text-align: center;
       padding: 20px;
       color: #888888;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>NAMOKA SHOP</h1>
-    <p>Your Online Shop</p>
+    <img src="namoka.jpg" alt="NAMOKA Logo" class="logo-img">
+    <p>YOUR ONLINE SHOP</p>
   </header>
 
   <div class="container">
 
-    <!-- 1. PURE -->
+    <!-- MENU 1: PURE -->
     <div class="product">
-      <img src="pure.jpg" alt="PURE" class="product-img">
       <h3>PURE</h3>
       <p id="pure-price" class="price">₱250</p>
 
@@ -125,9 +125,8 @@
       <a id="pure-order-btn" href="https://m.me/YOUR_USERNAME?text=Order%20PURE%20(0.3)%20-%20%E2%82%B1250" target="_blank" class="order-btn">Order PURE</a>
     </div>
 
-    <!-- 2. SUPER BLEND -->
+    <!-- MENU 2: SUPER BLEND -->
     <div class="product">
-      <img src="superblend.jpg" alt="SUPER BLEND" class="product-img">
       <h3>SUPER BLEND</h3>
       <p id="superblend-price" class="price">₱200</p>
 
@@ -152,60 +151,24 @@
       const select = document.getElementById("pure-size");
       const selectedOption = select.options[select.selectedIndex];
       const price = selectedOption.getAttribute("data-price");
-      const size = selectedOption
+      const size = selectedOption.value;
 
-<!-- PURE -->
-<div class="product">
-  <img src="pure.jpg" alt="PURE" class="product-img">
-  <h3>PURE</h3>
-  <p id="pure-price" class="price">₱250</p>
+      document.getElementById("pure-price").textContent = "₱" + price;
+      document.getElementById("pure-order-btn").href =
+        "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order PURE (" + size + ") - ₱" + price);
+    }
 
-  <label for="pure-size">Choose Size:</label>
-  <select id="pure-size" onchange="updatePurePrice()">
-    <option value="0.3" data-price="250">0.3 — ₱250</option>
-    <option value="0.5" data-price="400">0.5 — ₱400</option>
-    <option value="1ML" data-price="800">1ML — ₱800</option>
-  </select>
+    function updateSuperBlendPrice() {
+      const select = document.getElementById("superblend-size");
+      const selectedOption = select.options[select.selectedIndex];
+      const price = selectedOption.getAttribute("data-price");
+      const size = selectedOption.value;
 
-  <a id="pure-order-btn" href="https://m.me/YOUR_USERNAME" target="_blank" class="order-btn">Order PURE</a>
-</div>
+      document.getElementById("superblend-price").textContent = "₱" + price;
+      document.getElementById("superblend-order-btn").href =
+        "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order SUPER BLEND (" + size + ") - ₱" + price);
+    }
+  </script>
 
-<!-- SUPER BLEND -->
-<div class="product">
-  <img src="superblend.jpg" alt="SUPER BLEND" class="product-img">
-  <h3>SUPER BLEND</h3>
-  <p id="superblend-price" class="price">₱200</p>
-
-  <label for="superblend-size">Choose Size:</label>
-  <select id="superblend-size" onchange="updateSuperBlendPrice()">
-    <option value="0.3" data-price="200">0.3 — ₱200</option>
-    <option value="0.5" data-price="350">0.5 — ₱350</option>
-    <option value="1ML" data-price="650">1ML — ₱650</option>
-  </select>
-
-  <a id="superblend-order-btn" href="https://m.me/YOUR_USERNAME" target="_blank" class="order-btn">Order SUPER BLEND</a>
-</div>
-
-<script>
-function updatePurePrice() {
-  const select = document.getElementById("pure-size");
-  const selectedOption = select.options[select.selectedIndex];
-  const price = selectedOption.getAttribute("data-price");
-  const size = selectedOption.value;
-
-  document.getElementById("pure-price").textContent = "₱" + price;
-  document.getElementById("pure-order-btn").href =
-    "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order PURE (" + size + ") - ₱" + price);
-}
-
-function updateSuperBlendPrice() {
-  const select = document.getElementById("superblend-size");
-  const selectedOption = select.options[select.selectedIndex];
-  const price = selectedOption.getAttribute("data-price");
-  const size = selectedOption.value;
-
-  document.getElementById("superblend-price").textContent = "₱" + price;
-  document.getElementById("superblend-order-btn").href =
-    "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order SUPER BLEND (" + size + ") - ₱" + price);
-}
-</script
+</body>
+</html>
