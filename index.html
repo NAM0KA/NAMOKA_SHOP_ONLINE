@@ -1,3 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAMOKA SHOP ONLINE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 15px;
+      background: #0d0d0d;
+      border-bottom: 1px solid #222222;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #a855f7;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: #cccccc;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .product {
+      background: #111111;
+      border: 1px solid #262626;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .product h3 {
+      margin: 0 0 6px;
+      color: #a855f7;
+      font-size: 1.35rem;
+    }
+
+    .price {
+      color: #22c55e;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin: 6px 0 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #e5e5e5;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #333333;
+      background: #1a1a1a;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .order-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: #a855f7;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #888888;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NAMOKA SHOP</h1>
+    <p>Your Online Shop</p>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. PURE -->
+    <div class="product">
+      <img src="pure.jpg" alt="PURE" class="product-img">
+      <h3>PURE</h3>
+      <p id="pure-price" class="price">₱250</p>
+
+      <label for="pure-size">Choose Size:</label>
+      <select id="pure-size" onchange="updatePurePrice()">
+        <option value="0.3" data-price="250">0.3 — ₱250</option>
+        <option value="0.5" data-price="400">0.5 — ₱400</option>
+        <option value="1ML" data-price="800">1ML — ₱800</option>
+      </select>
+
+      <a id="pure-order-btn" href="https://m.me/YOUR_USERNAME?text=Order%20PURE%20(0.3)%20-%20%E2%82%B1250" target="_blank" class="order-btn">Order PURE</a>
+    </div>
+
+    <!-- 2. SUPER BLEND -->
+    <div class="product">
+      <img src="superblend.jpg" alt="SUPER BLEND" class="product-img">
+      <h3>SUPER BLEND</h3>
+      <p id="superblend-price" class="price">₱200</p>
+
+      <label for="superblend-size">Choose Size:</label>
+      <select id="superblend-size" onchange="updateSuperBlendPrice()">
+        <option value="0.3" data-price="200">0.3 — ₱200</option>
+        <option value="0.5" data-price="350">0.5 — ₱350</option>
+        <option value="1ML" data-price="650">1ML — ₱650</option>
+      </select>
+
+      <a id="superblend-order-btn" href="https://m.me/YOUR_USERNAME?text=Order%20SUPER%20BLEND%20(0.3)%20-%20%E2%82%B1200" target="_blank" class="order-btn">Order SUPER BLEND</a>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 NAMOKA SHOP ONLINE
+  </footer>
+
+  <script>
+    function updatePurePrice() {
+      const select = document.getElementById("pure-size");
+      const selectedOption = select.options[select.selectedIndex];
+      const price = selectedOption.getAttribute("data-price");
+      const size = selectedOption
+
 <!-- PURE -->
 <div class="product">
   <img src="pure.jpg" alt="PURE" class="product-img">
