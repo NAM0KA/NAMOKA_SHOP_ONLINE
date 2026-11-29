@@ -84,6 +84,269 @@
     }
 
     .order-btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background: #a855f7;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Payment Popup Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+
+    .modal-box {
+      background: #14141c;
+      border: 1px solid #a855f7;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-box h2 {
+      margin: 0 0 8px;
+      color: #00d4ff;
+      font-size: 1.35rem;
+    }
+
+    .order-summary {
+      background: #1f1f2e;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 1rem;
+    }
+
+    .order-summary span {
+      color: #22c55e;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .gotyme-details {
+      background: #0d0d12;
+      border: 1px dashed #444;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+
+    .gotyme-details p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    .acc-num {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .copy-btn {
+      margin-top: 8px;
+      padding: 7px 14px;
+      background: #262636;
+      color: #00d4ff;
+      border: 1px solid #00d4ff;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .send-receipt-btn {
+      display: block;
+      margin-top: 14px;
+      padding: 12px;
+      background: #22c55e;
+      color: #000000;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      margin-top: 10px;
+      background: transparent;
+      border: none;
+      color: #aaaaaa;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #888888;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="namoka.jpg" alt="NAMOKA Logo" class="logo-img">
+    <p>YOUR ONLINE SHOP</p>
+  </header>
+
+  <div class="container">
+
+    <!-- MENU 1: PURE -->
+    <div class="product">
+      <h3>PURE</h3>
+      <p id="pure-price" class="price">₱250</p>
+
+      <label for="pure-size">Choose Size:</label>
+      <select id="pure-size" onchange="updatePurePrice()">
+        <option value="0.3" data-price="250">0.3 — ₱250</option>
+        <option value="0.5" data-price="400">0.5 — ₱400</option>
+        <option value="1ML" data-price="800">1ML — ₱800</option>
+      </select>
+
+      <button class="order-btn" onclick="openCheckout('PURE', 'pure-size')">Order PURE</button>
+    </div>
+
+    <!-- MENU 2: SUPER BLEND -->
+    <div class="product">
+      <h3>SUPER BLEND</h3>
+      <p id="superblend-price" class="price">₱200</p>
+
+      <label for="superblend-size">Choose Size:</label>
+      <select id="superblend-size" onchange="updateSuperBlendPrice()">
+        <option value="0.3" data-price="200">0.3 — ₱200</option>
+        <option value="0.5" data-price="350">0.5 — ₱350</option>
+        <option value="1ML" data-price="650">1ML — ₱650</option>
+      </select>
+
+      <button class="order-btn" onclick="openCheckout('SUPER BLEND', 'superblend-size')">Order SUPER BLEND</button>
+    </div>
+
+  </div>
+
+  <!-- GOTYME PAYMENT POPUP -->
+  <div id="paymentModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2>GoTyme Bank Payment</h2>
+      <div class="order-summary">
+        <div id="modal-item">PURE (0.3)</div>
+        Total to Pay: <span id="modal-total">₱250</span>
+      </div>
+
+      <div class="gotyme-details">
+        <p style="color:#aaa; font-size:0.85rem;">Send exact amount to:</p>
+        <p class="acc-num" id="gotymeNumber">012215230372</p>
+        <p>Account Name: <strong>JEROME V. M</strong></p>
+        <button class="copy-btn" onclick="copyGoTyme()">Copy Account Number</button>
+      </div>
+
+      <p style="font-size:0.82rem; color:#ccc;">After sending payment, tap below to send your receipt screenshot:</p>
+      <a id="messengerReceiptLink" href
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAMOKA SHOP ONLINE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000000;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('namoka.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 15px 15px;
+      background: rgba(0, 0, 0, 0.75);
+      border-bottom: 1px solid #262626;
+    }
+
+    .logo-img {
+      width: 240px;
+      max-width: 80%;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    header p {
+      margin: 0;
+      color: #cccccc;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .product {
+      background: rgba(15, 15, 20, 0.88);
+      border: 1px solid #333333;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .product h3 {
+      margin: 0 0 6px;
+      color: #a855f7;
+      font-size: 1.4rem;
+    }
+
+    .price {
+      color: #22c55e;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin: 6px 0 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #e5e5e5;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #444444;
+      background: #1a1a1a;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .order-btn {
       display: inline-block;
       margin-top: 14px;
       padding: 11px 18px;
