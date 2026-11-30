@@ -1,438 +1,304 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NAMOKA SHOP ONLINE</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #000000;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('namoka.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #ffffff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAMOKA SHOP</title>
 
-    header {
-      text-align: center;
-      padding: 25px 15px 15px;
-      background: rgba(0, 0, 0, 0.75);
-      border-bottom: 1px solid #262626;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .logo-img {
-      width: 240px;
-      max-width: 80%;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto 10px;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #000000;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
 
-    header p {
-      margin: 0;
-      color: #cccccc;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-    }
+h1 {
+  text-align: center;
+  letter-spacing: 3px;
+  color: white;
+}
 
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 20px;
-    }
+.subtitle {
+  text-align: center;
+  color: #888;
+  margin-bottom: 30px;
+}
 
-    .product {
-      background: rgba(15, 15, 20, 0.88);
-      border: 1px solid #333333;
-      border-radius: 15px;
-      padding: 20px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(6px);
-    }
+.product, .cart {
+  background: #111111;
+  border: 1px solid #292929;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
 
-    .product h3 {
-      margin: 0 0 6px;
-      color: #a855f7;
-      font-size: 1.4rem;
-    }
+.product h3 {
+  color: white;
+}
 
-    .price {
-      color: #22c55e;
-      font-size: 1.3rem;
-      font-weight: bold;
-      margin: 6px 0 14px;
-    }
+.price {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+}
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      color: #e5e5e5;
-    }
+label {
+  display: block;
+  margin-top: 12px;
+  color: #bbb;
+}
 
-    select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #444444;
-      background: #1a1a1a;
-      color: #ffffff;
-      font-size: 1rem;
-    }
+select, input {
+  width: 100%;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
 
-    .order-btn {
-      display: block;
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      background: #a855f7;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
+button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    /* Payment Popup Modal */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.85);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      padding: 15px;
-      box-sizing: border-box;
-    }
+button:hover {
+  background: #cccccc;
+}
 
-    .modal-box {
-      background: #14141c;
-      border: 1px solid #a855f7;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      position: relative;
-    }
+.remove {
+  background: #333333;
+  color: white;
+}
 
-    .modal-box h2 {
-      margin: 0 0 8px;
-      color: #00d4ff;
-      font-size: 1.35rem;
-    }
+.cart h2 {
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
 
-    .order-summary {
-      background: #1f1f2e;
-      padding: 12px;
-      border-radius: 10px;
-      margin: 12px 0;
-      font-size: 1rem;
-    }
+.cart-item {
+  border-bottom: 1px solid #333;
+  padding: 12px 0;
+}
 
-    .order-summary span {
-      color: #22c55e;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
+#total {
+  font-size: 22px;
+}
 
-    .gotyme-details {
-      background: #0d0d12;
-      border: 1px dashed #444;
-      padding: 14px;
-      border-radius: 10px;
-      margin: 14px 0;
-    }
-
-    .gotyme-details p {
-      margin: 6px 0;
-      font-size: 0.95rem;
-    }
-
-    .acc-num {
-      font-size: 1.25rem;
-      font-weight: bold;
-      color: #ffffff;
-      letter-spacing: 1px;
-    }
-
-    .copy-btn {
-      margin-top: 8px;
-      padding: 7px 14px;
-      background: #262636;
-      color: #00d4ff;
-      border: 1px solid #00d4ff;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .send-receipt-btn {
-      display: block;
-      margin-top: 14px;
-      padding: 12px;
-      background: #22c55e;
-      color: #000000;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .close-btn {
-      margin-top: 10px;
-      background: transparent;
-      border: none;
-      color: #aaaaaa;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #888888;
-      font-size: 0.85rem;
-    }
-  </style>
+.footer {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+  font-size: 12px;
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <img src="namoka.jpg" alt="NAMOKA Logo" class="logo-img">
-    <p>YOUR ONLINE SHOP</p>
-  </header>
+<h1>NAMOKA SHOP</h1>
+<p class="subtitle">WELCOME TO OUR ONLINE STORE</p>
 
-  <div class="container">
+<div class="product">
+<h3>ITEM 1</h3>
+<p class="price">₱199</p>
 
-    <!-- MENU 1: PURE -->
-    <div class="product">
-      <h3>PURE</h3>
-      <p id="pure-price" class="price">₱250</p>
+<label>Choose Size</label>
+<select id="size1">
+<option value="Small">Small</option>
+<option value="Medium">Medium</option>
+<option value="Large">Large</option>
+<option value="XL">XL</option>
+</select>
 
-      <label for="pure-size">Choose Size:</label>
-      <select id="pure-size" onchange="updatePurePrice()">
-        <option value="0.3" data-price="250">0.3 — ₱250</option>
-        <option value="0.5" data-price="400">0.5 — ₱400</option>
-        <option value="1ML" data-price="800">1ML — ₱800</option>
-      </select>
+<label>Quantity</label>
+<input type="number" id="qty1" value="1" min="1">
 
-      <button class="order-btn" onclick="openCheckout('PURE', 'pure-size')">Order PURE</button>
-    </div>
+<button onclick="addToCart('Item 1',199,'size1','qty1')">
+ADD TO CART
+</button>
+</div>
 
-    <!-- MENU 2: SUPER BLEND -->
-    <div class="product">
-      <h3>SUPER BLEND</h3>
-      <p id="superblend-price" class="price">₱200</p>
+<div class="product">
+<h3>ITEM 2</h3>
+<p class="price">₱399</p>
 
-      <label for="superblend-size">Choose Size:</label>
-      <select id="superblend-size" onchange="updateSuperBlendPrice()">
-        <option value="0.3" data-price="200">0.3 — ₱200</option>
-        <option value="0.5" data-price="350">0.5 — ₱350</option>
-        <option value="1ML" data-price="650">1ML — ₱650</option>
-      </select>
+<label>Choose Size</label>
+<select id="size2">
+<option value="Small">Small</option>
+<option value="Medium">Medium</option>
+<option value="Large">Large</option>
+<option value="XL">XL</option>
+</select>
 
-      <button class="order-btn" onclick="openCheckout('SUPER BLEND', 'superblend-size')">Order SUPER BLEND</button>
-    </div>
+<label>Quantity</label>
+<input type="number" id="qty2" value="1" min="1">
 
-  </div>
+<button onclick="addToCart('Item 2',399,'size2','qty2')">
+ADD TO CART
+</button>
+</div>
 
-  <!-- GOTYME PAYMENT POPUP -->
-  <div id="paymentModal" class="modal-overlay">
-    <div class="modal-box">
-      <h2>GoTyme Bank Payment</h2>
-      <div class="order-summary">
-        <div id="modal-item">PURE (0.3)</div>
-        Total to Pay: <span id="modal-total">₱250</span>
+<div class="cart">
+<h2>MY CART 🛒</h2>
+
+<div id="cartItems">
+Your cart is empty.
+</div>
+
+<h3 id="total">TOTAL: ₱0</h3>
+
+<label>Customer Name</label>
+<input id="customer" placeholder="Your full name">
+
+<label>Delivery Address</label>
+<input id="address" placeholder="Your complete address">
+
+<label>Contact Number</label>
+<input id="contact" placeholder="Your mobile number">
+
+<button onclick="copyOrder()">
+COPY ORDER / CHECKOUT
+</button>
+
+<button class="remove" onclick="clearCart()">
+CLEAR CART
+</button>
+</div>
+
+<div class="footer">
+NAMOKA SHOP © 2026
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name,price,sizeId,qtyId) {
+  let size = document.getElementById(sizeId).value;
+  let qty = parseInt(document.getElementById(qtyId).value);
+
+  if(isNaN(qty) || qty < 1) {
+    alert("Please enter a valid quantity.");
+    return;
+  }
+
+  let existing = cart.find(item =>
+    item.name === name && item.size === size
+  );
+
+  if(existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({name,price,size,qty});
+  }
+
+  renderCart();
+  alert("Added to cart!");
+}
+
+function renderCart() {
+  let box = document.getElementById("cartItems");
+  let total = 0;
+
+  if(cart.length === 0) {
+    box.innerHTML = "Your cart is empty.";
+    document.getElementById("total").innerText = "TOTAL: ₱0";
+    return;
+  }
+
+  box.innerHTML = cart.map((item,index) => {
+    let subtotal = item.price * item.qty;
+    total += subtotal;
+
+    return `
+      <div class="cart-item">
+      <b>${item.name}</b><br>
+      Size: ${item.size}<br>
+      Quantity: ${item.qty}<br>
+      Price: ₱${item.price}<br>
+      Subtotal: ₱${subtotal}
+      <button class="remove" onclick="removeItem(${index})">
+      REMOVE ITEM
+      </button>
       </div>
+    `;
+  }).join("");
 
-      <div class="gotyme-details">
-        <p style="color:#aaa; font-size:0.85rem;">Send exact amount to:</p>
-        <p class="acc-num" id="gotymeNumber">012215230372</p>
-        <p>Account Name: <strong>JEROME V. M</strong></p>
-        <button class="copy-btn" onclick="copyGoTyme()">Copy Account Number</button>
-      </div>
+  document.getElementById("total").innerText =
+    "TOTAL: ₱" + total;
+}
 
-      <p style="font-size:0.82rem; color:#ccc;">After sending payment, tap below to send your receipt screenshot:</p>
-      <a id="messengerReceiptLink" href
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NAMOKA SHOP ONLINE</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #000000;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('namoka.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #ffffff;
-    }
+function removeItem(index) {
+  cart.splice(index,1);
+  renderCart();
+}
 
-    header {
-      text-align: center;
-      padding: 25px 15px 15px;
-      background: rgba(0, 0, 0, 0.75);
-      border-bottom: 1px solid #262626;
-    }
+function clearCart() {
+  cart = [];
+  renderCart();
+}
 
-    .logo-img {
-      width: 240px;
-      max-width: 80%;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto 10px;
-    }
+async function copyOrder() {
+  if(cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
 
-    header p {
-      margin: 0;
-      color: #cccccc;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-    }
+  let name = document.getElementById("customer").value;
+  let address = document.getElementById("address").value;
+  let contact = document.getElementById("contact").value;
 
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 20px;
-    }
+  if(!name || !address || !contact) {
+    alert("Please fill in your name, address and contact number.");
+    return;
+  }
 
-    .product {
-      background: rgba(15, 15, 20, 0.88);
-      border: 1px solid #333333;
-      border-radius: 15px;
-      padding: 20px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(6px);
-    }
+  let total = cart.reduce((sum,item) =>
+    sum + item.price * item.qty,0
+  );
 
-    .product h3 {
-      margin: 0 0 6px;
-      color: #a855f7;
-      font-size: 1.4rem;
-    }
+  let order = "NAMOKA SHOP ORDER\n\n";
 
-    .price {
-      color: #22c55e;
-      font-size: 1.3rem;
-      font-weight: bold;
-      margin: 6px 0 14px;
-    }
+  order += "Customer: " + name + "\n";
+  order += "Address: " + address + "\n";
+  order += "Contact: " + contact + "\n\n";
+  order += "ORDER DETAILS:\n";
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      color: #e5e5e5;
-    }
+  cart.forEach(item => {
+    order +=
+      item.name + " | Size: " + item.size +
+      " | Qty: " + item.qty +
+      " | Subtotal: ₱" + (item.price * item.qty) + "\n";
+  });
 
-    select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #444444;
-      background: #1a1a1a;
-      color: #ffffff;
-      font-size: 1rem;
-    }
+  order += "\nTOTAL: ₱" + total;
+  order += "\n\nPayment and delivery: To be confirmed via Messenger.";
 
-    .order-btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 11px 18px;
-      background: #a855f7;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
+  try {
+    await navigator.clipboard.writeText(order);
+    alert("Order copied! Paste it in Messenger.");
+  } catch(e) {
+    alert("Copy failed. Please use your HTTPS website.");
+  }
+}
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #888888;
-      font-size: 0.85rem;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <img src="namoka.jpg" alt="NAMOKA Logo" class="logo-img">
-    <p>YOUR ONLINE SHOP</p>
-  </header>
-
-  <div class="container">
-
-    <!-- MENU 1: PURE -->
-    <div class="product">
-      <h3>PURE</h3>
-      <p id="pure-price" class="price">₱250</p>
-
-      <label for="pure-size">Choose Size:</label>
-      <select id="pure-size" onchange="updatePurePrice()">
-        <option value="0.3" data-price="250">0.3 — ₱250</option>
-        <option value="0.5" data-price="400">0.5 — ₱400</option>
-        <option value="1ML" data-price="800">1ML — ₱800</option>
-      </select>
-
-      <a id="pure-order-btn" href="https://m.me/YOUR_USERNAME?text=Order%20PURE%20(0.3)%20-%20%E2%82%B1250" target="_blank" class="order-btn">Order PURE</a>
-    </div>
-
-    <!-- MENU 2: SUPER BLEND -->
-    <div class="product">
-      <h3>SUPER BLEND</h3>
-      <p id="superblend-price" class="price">₱200</p>
-
-      <label for="superblend-size">Choose Size:</label>
-      <select id="superblend-size" onchange="updateSuperBlendPrice()">
-        <option value="0.3" data-price="200">0.3 — ₱200</option>
-        <option value="0.5" data-price="350">0.5 — ₱350</option>
-        <option value="1ML" data-price="650">1ML — ₱650</option>
-      </select>
-
-      <a id="superblend-order-btn" href="https://m.me/YOUR_USERNAME?text=Order%20SUPER%20BLEND%20(0.3)%20-%20%E2%82%B1200" target="_blank" class="order-btn">Order SUPER BLEND</a>
-    </div>
-
-  </div>
-
-  <footer>
-    © 2026 NAMOKA SHOP ONLINE
-  </footer>
-
-  <script>
-    function updatePurePrice() {
-      const select = document.getElementById("pure-size");
-      const selectedOption = select.options[select.selectedIndex];
-      const price = selectedOption.getAttribute("data-price");
-      const size = selectedOption.value;
-
-      document.getElementById("pure-price").textContent = "₱" + price;
-      document.getElementById("pure-order-btn").href =
-        "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order PURE (" + size + ") - ₱" + price);
-    }
-
-    function updateSuperBlendPrice() {
-      const select = document.getElementById("superblend-size");
-      const selectedOption = select.options[select.selectedIndex];
-      const price = selectedOption.getAttribute("data-price");
-      const size = selectedOption.value;
-
-      document.getElementById("superblend-price").textContent = "₱" + price;
-      document.getElementById("superblend-order-btn").href =
-        "https://m.me/YOUR_USERNAME?text=" + encodeURIComponent("Order SUPER BLEND (" + size + ") - ₱" + price);
-    }
-  </script>
+renderCart();
+</script>
 
 </body>
 </html>
