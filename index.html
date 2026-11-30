@@ -4,239 +4,399 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAMOKA SHOP</title>
+
+<title>Premium Shop</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  background:#000;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  margin:0;
-  padding:20px;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-h1{
-  text-align:center;
-  letter-spacing:4px;
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 25px 15px;
 }
-.subtitle{
-  text-align:center;
-  color:#888;
-  margin-bottom:30px;
+
+.container {
+    max-width: 750px;
+    margin: auto;
 }
-.product,.cart{
-  background:#111;
-  border:1px solid #333;
-  padding:20px;
-  border-radius:14px;
-  margin-bottom:20px;
+
+header {
+    text-align: center;
+    margin: 35px 0 45px;
 }
-label{
-  display:block;
-  color:#aaa;
-  margin-top:12px;
+
+header h1 {
+    font-size: 35px;
+    letter-spacing: 3px;
 }
-select,input{
-  width:100%;
-  background:#222;
-  color:#fff;
-  border:1px solid #444;
-  padding:12px;
-  border-radius:8px;
-  margin-top:8px;
+
+header p {
+    color: #999;
+    margin-top: 12px;
+    font-size: 18px;
 }
-button{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:8px;
-  margin-top:12px;
-  background:white;
-  color:black;
-  font-weight:bold;
-  cursor:pointer;
+
+.product, .cart {
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 25px;
+    padding: 35px;
+    margin-bottom: 35px;
 }
-.remove{
-  background:#333;
-  color:white;
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
 }
-.cart-item{
-  padding:12px 0;
-  border-bottom:1px solid #333;
+
+label {
+    display: block;
+    color: #aaa;
+    font-size: 21px;
+    margin: 25px 0 12px;
 }
-.footer{
-  text-align:center;
-  color:#666;
-  padding:20px;
-  font-size:12px;
+
+select, input {
+    width: 100%;
+    padding: 17px;
+    background: #222;
+    border: 2px solid #444;
+    border-radius: 13px;
+    color: white;
+    font-size: 19px;
+}
+
+button {
+    width: 100%;
+    padding: 22px;
+    border: none;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.add-btn, .copy-btn {
+    background: white;
+    color: black;
+}
+
+.clear-btn {
+    background: #333;
+    color: white;
+}
+
+.remove-btn {
+    background: #a22;
+    color: white;
+    padding: 13px;
+    font-size: 15px;
+}
+
+.cart h2 {
+    font-size: 38px;
+}
+
+.cart-item {
+    background: #222;
+    border: 1px solid #444;
+    padding: 20px;
+    border-radius: 13px;
+    margin: 15px 0;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.total {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 35px 0;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    padding: 35px;
+    font-size: 17px;
+}
+
+button:active {
+    opacity: .7;
+}
+
+@media(max-width:500px) {
+    .product, .cart {
+        padding: 25px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<h1>NAMOKA SHOP</h1>
-<p class="subtitle">WELCOME TO OUR ONLINE STORE</p>
+<div class="container">
+
+<header>
+    <h1>PREMIUM SHOP</h1>
+    <p>WELCOME TO OUR ONLINE STORE</p>
+</header>
+
+<!-- SUPER PREMIUM -->
 
 <div class="product">
-<h3>PRODUCT 1</h3>
-<p>₱199</p>
 
-<label>Variant</label>
-<select id="variant1">
-<option value="STASH 0.3">Variant A</option>
-<option value="STASH 0.5">Variant B</option>
-<option value="STASH 1ML ">Variant C</option>
-</select>
+    <h2>SUPER PREMIUM</h2>
 
-<label>Quantity</label>
-<input type="number" id="qty1" value="1" min="1">
+    <label>Select Size</label>
 
-<button onclick="addToCart('Product 1',199,'variant1','qty1')">
-ADD TO CART
-</button>
+    <select id="superSize">
+        <option value="0.3" data-price="250">
+            0.3 — ₱250
+        </option>
+
+        <option value="0.5" data-price="450">
+            0.5 — ₱450
+        </option>
+
+        <option value="1ML" data-price="850">
+            1ML — ₱850
+        </option>
+    </select>
+
+    <label>Quantity</label>
+
+    <input type="number"
+    id="superQty" value="1" min="1" step="1">
+
+    <button class="add-btn"
+    onclick="addProduct('SUPER PREMIUM','superSize','superQty')">
+        ADD TO CART
+    </button>
+
 </div>
+
+<!-- PREMIUM -->
 
 <div class="product">
-<h3>PRODUCT 2</h3>
-<p>₱200</p>
 
-<label>Variant</label>
-<select id="variant2">
-<option value="Variant A">Variant A</option>
-<option value="Variant B">Variant B</option>
-<option value="Variant C">Variant C</option>
-</select>
+    <h2>PREMIUM</h2>
 
-<label>Quantity</label>
-<input type="number" id="qty2" value="1" min="1">
+    <label>Select Size</label>
 
-<button onclick="addToCart('Product 2',200,'variant2','qty2')">
-ADD TO CART
-</button>
+    <select id="premiumSize">
+        <option value="0.3" data-price="200">
+            0.3 — ₱200
+        </option>
+
+        <option value="0.5" data-price="350">
+            0.5 — ₱350
+        </option>
+
+        <option value="1ML" data-price="650">
+            1ML — ₱650
+        </option>
+    </select>
+
+    <label>Quantity</label>
+
+    <input type="number"
+    id="premiumQty" value="1" min="1" step="1">
+
+    <button class="add-btn"
+    onclick="addProduct('PREMIUM','premiumSize','premiumQty')">
+        ADD TO CART
+    </button>
+
 </div>
+
+<!-- CART -->
 
 <div class="cart">
-<h2>🛒 MY CART</h2>
 
-<div id="cartItems">Your cart is empty.</div>
-<h3 id="total">TOTAL: ₱0</h3>
+    <h2>🛒 MY CART</h2>
 
-<label>Customer Name</label>
-<input id="customer" placeholder="Enter your name">
+    <div id="cartItems">
+        Your cart is empty.
+    </div>
 
-<button onclick="copyOrder()">COPY ORDER / CHECKOUT</button>
-<button class="remove" onclick="clearCart()">CLEAR CART</button>
+    <div class="total">
+        TOTAL: ₱<span id="total">0</span>
+    </div>
+
+    <label>Customer Name</label>
+
+    <input type="text"
+    id="customerName"
+    placeholder="Enter your name"
+    maxlength="100">
+
+    <button class="copy-btn" onclick="copyOrder()">
+        COPY ORDER / CHECKOUT
+    </button>
+
+    <button class="clear-btn" onclick="clearCart()">
+        CLEAR CART
+    </button>
+
 </div>
 
-<div class="footer">NAMOKA SHOP © 2026</div>
+<footer>
+    PREMIUM SHOP © 2026
+</footer>
+
+</div>
 
 <script>
-let cart=[];
 
-function addToCart(name,price,variantId,qtyId){
-  let variant=document.getElementById(variantId).value;
-  let qty=parseInt(document.getElementById(qtyId).value);
+let cart = [];
 
-  if(isNaN(qty)||qty<1){
-    alert("Enter a valid quantity.");
-    return;
-  }
+function addProduct(product, sizeId, qtyId) {
 
-  let existing=cart.find(item=>
-    item.name===name&&item.variant===variant
-  );
+    const select = document.getElementById(sizeId);
+    const option = select.options[select.selectedIndex];
 
-  if(existing){
-    existing.qty+=qty;
-  }else{
-    cart.push({name,price,variant,qty});
-  }
+    const size = option.value;
+    const price = Number(option.dataset.price);
+    const quantity = Number(document.getElementById(qtyId).value);
 
-  renderCart();
-  alert("Added to cart!");
+    if (!Number.isSafeInteger(quantity) || quantity < 1) {
+        alert("Please enter a valid quantity!");
+        return;
+    }
+
+    cart.push({
+        product: product,
+        size: size,
+        price: price,
+        quantity: quantity
+    });
+
+    updateCart();
+
+    alert("Successfully added to cart!");
 }
 
-function renderCart(){
-  let box=document.getElementById("cartItems");
-  let total=0;
+function updateCart() {
 
-  if(cart.length===0){
-    box.innerHTML="Your cart is empty.";
-    document.getElementById("total").innerText="TOTAL: ₱0";
-    return;
-  }
+    const cartItems = document.getElementById("cartItems");
+    const totalElement = document.getElementById("total");
 
-  box.innerHTML=cart.map((item,index)=>{
-    let subtotal=item.price*item.qty;
-    total+=subtotal;
+    cartItems.innerHTML = "";
 
-    return `
-      <div class="cart-item">
-      <b>${item.name}</b><br>
-      Variant: ${item.variant}<br>
-      Quantity: ${item.qty}<br>
-      Subtotal: ₱${subtotal}
-      <button class="remove" onclick="removeItem(${index})">
-      REMOVE
-      </button>
-      </div>
-    `;
-  }).join("");
+    let total = 0;
 
-  document.getElementById("total").innerText="TOTAL: ₱"+total;
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+    }
+
+    cart.forEach((item, index) => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        const details = document.createElement("div");
+        details.textContent =
+            item.product + " | " + item.size +
+            "\nPrice: ₱" + item.price +
+            "\nQuantity: " + item.quantity +
+            "\nSubtotal: ₱" + subtotal;
+
+        details.style.whiteSpace = "pre-line";
+        div.appendChild(details);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-btn";
+        remove.textContent = "REMOVE ITEM";
+        remove.onclick = () => removeItem(index);
+
+        div.appendChild(remove);
+        cartItems.appendChild(div);
+    });
+
+    totalElement.textContent = total.toLocaleString("en-PH");
 }
 
-function removeItem(index){
-  cart.splice(index,1);
-  renderCart();
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
 }
 
-function clearCart(){
-  cart=[];
-  renderCart();
+function clearCart() {
+
+    if (confirm("Clear all items in your cart?")) {
+        cart = [];
+        updateCart();
+    }
 }
 
-async function copyOrder(){
-  if(cart.length===0){
-    alert("Your cart is empty!");
-    return;
-  }
+async function copyOrder() {
 
-  let name=document.getElementById("customer").value;
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
 
-  if(!name){
-    alert("Enter your name.");
-    return;
-  }
+    const customer = document.getElementById("customerName").value.trim();
 
-  let total=cart.reduce((sum,item)=>
-    sum+item.price*item.qty,0
-  );
+    if (!customer) {
+        alert("Please enter your name!");
+        return;
+    }
 
-  let order="NAMOKA SHOP ORDER\n\n";
-  order+="Customer: "+name+"\n\n";
-  order+="ORDER DETAILS:\n";
+    let total = 0;
 
-  cart.forEach(item=>{
-    order+=item.name+
-    " | Variant: "+item.variant+
-    " | Qty: "+item.qty+
-    " | Subtotal: ₱"+(item.price*item.qty)+"\n";
-  });
+    let order = "🛒 PREMIUM SHOP - ORDER\n";
+    order += "========================\n\n";
+    order += "CUSTOMER: " + customer + "\n\n";
+    order += "ORDER DETAILS:\n";
 
-  order+="\nTOTAL: ₱"+total;
-  order+="\nPayment: To be settled via Messenger.";
+    cart.forEach(item => {
 
-  try{
-    await navigator.clipboard.writeText(order);
-    alert("Order copied! Paste it in Messenger.");
-  }catch(e){
-    alert("Copy failed. Open your HTTPS website.");
-  }
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        order += "\n" + item.product + "\n";
+        order += "Size: " + item.size + "\n";
+        order += "Price: ₱" + item.price + "\n";
+        order += "Quantity: " + item.quantity + "\n";
+        order += "Subtotal: ₱" + subtotal + "\n";
+    });
+
+    order += "\n========================\n";
+    order += "TOTAL: ₱" + total.toLocaleString("en-PH");
+    order += "\n\nThank you for ordering!";
+
+    try {
+
+        await navigator.clipboard.writeText(order);
+
+        alert(
+            "ORDER COPIED SUCCESSFULLY!\n\n" +
+            "Open Messenger and paste your order."
+        );
+
+    } catch (error) {
+
+        alert("Copy failed. Please open the website using HTTPS.");
+
+    }
 }
 
-renderCart();
 </script>
 
 </body>
